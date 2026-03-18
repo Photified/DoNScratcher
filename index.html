@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AEW Double or Nothing - Daily Scratcher</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        
+        <div class="arena-bg"></div>
+        <div class="ropes-bg"></div>
+
+        <div id="ui-overlay" class="overlay">
+            <div id="message-screen" class="modal-box">
+                <h2 id="message-title">TITLE</h2>
+                <p id="message-body">Message body goes here.</p>
+                <button id="play-again-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+
+        <div id="intro-screen" class="intro-overlay">
+            
+            <div class="form-container">
+                <h3>OFFICIAL ENTRY FORM</h3>
+                <form id="entry-form">
+                    <div class="form-row">
+                        <input type="text" id="fname" placeholder="Full Name" required>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="city" placeholder="City / Town" required>
+                        <input type="tel" id="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="age-check" required>
+                        <label for="age-check">I am 18+ and agree to the rules.</label>
+                    </div>
+                    <button type="submit" class="submit-btn">SUBMIT ENTRY & PLAY</button>
+                </form>
+            </div>
+
+            <div class="rules-container">
+                <h3>RULES & INSTRUCTIONS</h3>
+                <p>AEW GRAND PRIZE SWEEPSTAKES: Complete the data capture form to qualify. Entries must be received by May 25, 2026. One entry per person. Open to residents of Kitchener, Ontario and surrounding areas.</p>
+            </div>
+
+        </div>
+
+        <div class="game-board">
+            <div class="turnbuckle-container">
+                <img class="symbol-img" id="symbol-1" src="" alt="Symbol">
+                <canvas class="scratch-canvas" id="canvas-1"></canvas>
+            </div>
+            <div class="turnbuckle-container">
+                <img class="symbol-img" id="symbol-2" src="" alt="Symbol">
+                <canvas class="scratch-canvas" id="canvas-2"></canvas>
+            </div>
+            <div class="turnbuckle-container">
+                <img class="symbol-img" id="symbol-3" src="" alt="Symbol">
+                <canvas class="scratch-canvas" id="canvas-3"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="scratcher.js"></script>
+</body>
+</html>

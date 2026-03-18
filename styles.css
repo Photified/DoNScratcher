@@ -1,0 +1,253 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    background-color: #000; 
+    font-family: Arial, sans-serif;
+    overflow: hidden; 
+    touch-action: none; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mobile Constraint Wrapper for Desktop */
+.app-wrapper {
+    position: relative;
+    width: 100vw; 
+    max-width: 450px; 
+    height: 100vh;
+    max-height: 900px; 
+    background-color: #000;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8); 
+}
+
+/* Local Environment Backgrounds */
+.arena-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('assets/background.jpg') center center/cover no-repeat;
+    z-index: 1;
+}
+
+.ropes-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('assets/ropes-background.png') center center/cover no-repeat;
+    z-index: 2;
+    pointer-events: none; 
+}
+
+/* Clean, untouched game board */
+.game-board {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8vh; 
+    padding: 20px;
+}
+
+/* 2:1 Thicker Turnbuckle Shape */
+.turnbuckle-container {
+    position: relative;
+    width: 60%; 
+    max-width: 220px; 
+    aspect-ratio: 2 / 1; 
+    border-radius: 12px; 
+    overflow: hidden;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.8); 
+    background-color: #050505; 
+}
+
+.symbol-img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; 
+    display: none; 
+}
+
+.scratch-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    transition: opacity 0.3s ease-out; 
+    cursor: pointer;
+}
+
+/* --- Intro Screen (Gates the content) --- */
+.intro-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #0a0a0a; /* Solid dark background */
+    background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+    z-index: 50; /* Sits above the game board completely */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    gap: 20px;
+    transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+/* --- UI Boxes (Now flowing naturally inside the intro screen) --- */
+.rules-container, .form-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: rgba(20, 20, 20, 0.95);
+    border: 1px solid #8e734a; 
+    border-radius: 6px;
+    padding: 15px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.rules-container h3, .form-container h3 {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #c4a165;
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+}
+
+.rules-container p {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #ccc;
+    text-align: center;
+}
+
+/* --- Compact Form Elements --- */
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.form-row input {
+    flex: 1;
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+}
+
+.form-row input:focus {
+    border-color: #8e734a;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.checkbox-group input[type="checkbox"] {
+    accent-color: #8e734a; 
+    width: 16px;
+    height: 16px;
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(180deg, #c4a165 0%, #8e734a 100%);
+    color: #000;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.submit-btn:hover {
+    filter: brightness(1.2);
+}
+
+/* --- End Game Modal Styles --- */
+.overlay {
+    position: absolute; 
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    background: #111;
+    border: 2px solid #cc0000;
+    border-radius: 8px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 0 30px rgba(204, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-box h2 {
+    color: #cc0000;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.modal-box p {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.modal-box button {
+    background: #cc0000;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: background 0.2s;
+}
+
+.modal-box button:hover {
+    background: #ff1a1a;
+}
